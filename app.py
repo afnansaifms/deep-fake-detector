@@ -56,7 +56,7 @@ def index():
             "index.html",
             filename=filename,
             label=label,
-            confidence=f"{confidence:.4f}"
+            confidence=f"{100*confidence:.4f}"
         )
 
     return render_template("index.html")

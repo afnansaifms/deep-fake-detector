@@ -1,24 +1,20 @@
 # Deep Fake Detector
 
-A web-based application built with **Flask** and **Keras/TensorFlow** that allows users to upload images to detect whether they are genuine or deepfakes. 
-
----
+A web-based deepfake image detection application built with **Flask** and **TensorFlow/Keras** that classifies uploaded images as **Real** or **Fake** using a trained CNN model.
 
 ## 🚀 Features
 
-*   **User-Friendly Web Interface:** Simple HTML/CSS frontend for effortless image uploads.
-*   **Deep Learning Backend:** Utilizes a pre-trained Keras model (`deepfake_model.h5`) for binary classification (Real vs. Fake).
-*   **Deployment Ready:** Includes configuration files (`Procfile`, `runtime.txt`) tailored for hosting platforms like Heroku.
-
----
+- Detects whether an uploaded image is **Real** or **Fake** using a CNN-based deep learning model.
+- Simple and responsive web interface for image uploads and real-time predictions.
+- Flask backend for seamless model inference and request handling.
+- Deployment-ready configuration with `Procfile` and `runtime.txt` for platforms like Heroku.
 
 ## 🛠️ Tech Stack
 
-*   **Frontend:** HTML5, CSS3
-*   **Backend:** Python, Flask
-*   **Machine Learning:** TensorFlow, Keras
-
----
+- **Frontend:** HTML5, CSS3
+- **Backend:** Python, Flask
+- **Machine Learning:** TensorFlow, Keras, CNN
+- **Deployment:** Heroku
 
 ## 📂 Project Structure
 
@@ -26,24 +22,75 @@ A web-based application built with **Flask** and **Keras/TensorFlow** that allow
 deep-fake-detector/
 │
 ├── static/
-│   └── uploads/          # Directory where uploaded images are temporarily stored
-├── templates/            # HTML templates for the Flask app
-├── .gitattributes        # Git configuration for tracking large files (LFS)
-├── app.py                # Main Flask application logic
-├── deepfake_model.h5    # Pre-trained CNN model for deepfake detection
-├── Procfile              # Process file for production deployment (e.g., Heroku)
-├── requirements.txt      # Python dependencies
-└── runtime.txt           # Python runtime version specification
+│   └── uploads/          # Temporarily stores uploaded images
+├── templates/            # HTML templates
+├── app.py                # Flask application
+├── deepfake_model.h5     # Trained CNN model
+├── requirements.txt      # Project dependencies
+├── Procfile              # Deployment configuration
+├── runtime.txt           # Python runtime version
+└── .gitattributes
+```
 
 ## 💻 Getting Started
 
 ### Prerequisites
 
-Make sure you have **Python 3.x** installed on your system.
+- Python 3.8 or later
+- pip
 
 ### Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/afnansaifms/deep-fake-detector.git](https://github.com/afnansaifms/deep-fake-detector.git)
-   cd deep-fake-detector
+1. Clone the repository:
+
+```bash
+git clone https://github.com/afnansaifms/deep-fake-detector.git
+cd deep-fake-detector
+```
+
+2. Create and activate a virtual environment (recommended):
+
+**Windows**
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+**macOS/Linux**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Application
+
+Start the Flask development server:
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```
+http://127.0.0.1:5000
+```
+
+## 📈 Future Improvements
+
+- Support batch image prediction.
+- Add confidence scores and Grad-CAM visualizations.
+- Deploy on cloud platforms such as Render or AWS.
+- Extend support to deepfake video detection.
+
+## 📄 License
+
+This project is intended for educational and research purposes.

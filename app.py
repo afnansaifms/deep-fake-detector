@@ -11,11 +11,16 @@ from tensorflow.keras.models import load_model
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-app.config['UPLOAD_FOLDER'] = 'static/uploads'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
+
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 # Load model
 try:
-    model = load_model("deepfake_model.h5")
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    MODEL_PATH = os.path.join(BASE_DIR, "deepfake_model.h5")
+    model = load_model(MODEL_PATH)
     print("Model loaded successfully")
 except Exception as e:
     print("Error loading model:", e)
@@ -61,5 +66,6 @@ def index():
 
     return render_template("index.html")
 
-if __name__ == '__main__':
-    app.run(host="0.0.0.0", port=5000)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
